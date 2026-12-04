@@ -1,0 +1,272 @@
+/* ==========================================================================
+   Kindling Design System
+   SPEC 8.4, 8.5, 8.6, 8.12, 8.14
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Anybody', system-ui, sans-serif;
+  --font-reading: 'Literata', Georgia, serif;
+
+  /* Scale: 1.25 ratio, base 17px */
+  --font-size-xs: 11px;
+  --font-size-sm: 14px;
+  --font-size-base: 17px;
+  --font-size-md: 21px;
+  --font-size-lg: 26px;
+  --font-size-xl: 33px;
+  --font-size-2xl: 41px;
+  --font-size-3xl: 52px;
+  --font-size-4xl: 66px;
+
+  --lh-reading: 1.6;
+  --lh-display: 1.05;
+
+  /* Radii hierarchy */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-pill: 9999px;
+
+  /* Elevation: single crisp shadow only */
+  --shadow-overlay: 0 2px 4px rgba(0, 0, 0, 0.08);
+
+  /* Light Theme (Default for Researcher Lens) */
+  --color-page: #E6E9EC;
+  --color-sheet: #F7F8F9;
+  --color-iron: #2A3140;
+  --color-slate: #5B6573;
+  --color-rule: #C5CBD2;
+  --color-focus: #2F5D9E;
+
+  /* Heat Ramp (DATA ONLY) */
+  --heat-flame-core: #FFB627;
+  --heat-flame: #F26A21;
+  --heat-ember: #B5301F;
+  --heat-char: #5A2B2A;
+  --heat-cold-ash: #98A2AD;
+}
+
+[data-theme='dark'] {
+  --color-page: #1B2331;
+  --color-sheet: #243044;
+  --color-iron: #E6E9EC;
+  --color-slate: #A5AFBC;
+  --color-rule: #36435A;
+  --color-focus: #4F89E8;
+  --shadow-overlay: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Global Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--color-page);
+  color: var(--color-iron);
+  font-family: var(--font-reading);
+  font-size: var(--font-size-base);
+  line-height: var(--lh-reading);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Focus Ring: 2px Focus blue with 2px offset */
+*:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Headings and Display */
+h1, h2, h3, h4, h5, h6, .display-text, .tabular-num {
+  font-family: var(--font-display);
+  font-feature-settings: 'tnum' 1;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-display);
+  font-weight: 700;
+}
+
+/* Reading measure capped at 66-70 characters */
+p, .reading-measure {
+  max-width: 68ch;
+}
+
+/* Links and buttons */
+a {
+  color: var(--color-iron);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--color-focus);
+}
+
+button {
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  border: 1px solid var(--color-rule);
+  background: var(--color-sheet);
+  color: var(--color-iron);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+}
+
+button:hover {
+  border-color: var(--color-iron);
+}
+
+/* Primary Action Button */
+button.primary-btn {
+  background: var(--color-iron);
+  color: var(--color-page);
+  border-color: var(--color-iron);
+}
+
+button.primary-btn:hover {
+  background: var(--color-slate);
+  border-color: var(--color-slate);
+}
+
+/* Pill Lens Toggle - the only fully round shape */
+.lens-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-page);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+}
+
+.lens-toggle-btn {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  color: var(--color-slate);
+  cursor: pointer;
+}
+
+.lens-toggle-btn.active {
+  background: var(--color-iron);
+  color: var(--color-page);
+  font-weight: 600;
+}
+
+/* Layout container: 12-column asymmetric grid */
+.page-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 32px 80px 32px;
+}
+
+/* Reading Sheet */
+.sheet-panel {
+  background: var(--color-sheet);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md);
+  padding: 28px;
+}
+
+/* Ledger Rows */
+.ledger-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.ledger-row:last-child {
+  border-bottom: none;
+}
+
+/* Margin Notes */
+.margin-note {
+  font-family: var(--font-reading);
+  font-size: var(--font-size-sm);
+  color: var(--color-slate);
+  border-left: 2px solid var(--color-rule);
+  padding-left: 12px;
+  margin-top: 6px;
+}
+
+/* Hero Ignition sequence */
+@keyframes ignitionLine1 {
+  0% { font-variation-settings: 'wght' 300, 'wdth' 80; }
+  100% { font-variation-settings: 'wght' 800, 'wdth' 100; }
+}
+
+@keyframes ignitionLine2 {
+  0% { font-variation-settings: 'wght' 300, 'wdth' 80; }
+  100% { font-variation-settings: 'wght' 800, 'wdth' 100; }
+}
+
+.ignition-headline {
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.ignition-headline .line-1 {
+  display: block;
+  animation: ignitionLine1 900ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.ignition-headline .line-2 {
+  display: block;
+  animation: ignitionLine2 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms forwards;
+}
+
+/* Responsive down to 360px */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 16px 16px 72px 16px;
+  }
+  .ledger-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ignition-headline {
+    font-size: var(--font-size-2xl);
+  }
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+/* Prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print Stylesheet for Institution Audit (SPEC 8.11) */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print, header, nav, .lens-toggle {
+    display: none !important;
+  }
+  .sheet-panel {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .page-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}

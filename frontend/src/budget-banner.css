@@ -1,0 +1,29 @@
+
+/* ============================================================
+   Budget-exhausted banner – appended by Phase 7 hardening
+   ============================================================ */
+.budget-exhausted-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-left: 4px solid #e6a817;
+  border-radius: 6px;
+  padding: 0.65rem 1rem;
+  margin: 0.75rem 0 1rem;
+  font-size: 0.9rem;
+  color: #664d03;
+  line-height: 1.4;
+}
+
+.budget-exhausted-banner strong {
+  color: #4a3500;
+}
+
+.budget-note {
+  font-size: 0.85rem;
+  color: #555;
+  margin-top: 0.4rem;
+}
+
