@@ -2,7 +2,7 @@
 
 import logging
 import time
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 import httpx
 
 from app.cache import CacheManager, default_cache, normalize_cache_key, OfflineCacheMissError
